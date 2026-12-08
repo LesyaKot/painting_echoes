@@ -4,6 +4,7 @@ import { Squash as Hamburger } from 'hamburger-react';
 import css from './Header.module.css';
 import data from '../Data';
 import leaf from '../../assets/leaf.png';
+import ThemeToggle from '../ThemeToggle/ThemeToggle'; // Перевірте правильність шляху до компонента
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,12 +30,15 @@ export default function Header() {
         <h1 className={css.title}>{data.HeaderTitle}</h1>
       </Link>
 
-      <div className={css.hamburger}>
-        <Hamburger
-          toggled={menuOpen}
-          toggle={setMenuOpen}
-          color={isLight ? '#1e1e1e' : '#ffffff'}
-        />
+      <div className={css.actions}>
+        <div className={css.hamburger}>
+          <Hamburger
+            toggled={menuOpen}
+            toggle={setMenuOpen}
+            color={isLight ? '#1e1e1e' : '#ffffff'}
+          />
+        </div>
+        <ThemeToggle />
       </div>
 
       <nav className={`${css.nav} ${menuOpen ? css.navOpen : ''}`}>
